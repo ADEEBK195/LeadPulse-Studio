@@ -8,7 +8,7 @@
   <p><em>Bulk Web App requires <strong>no LinkedIn account</strong> • Optional Chrome Extension included for Sales Navigator page scanning</em></p>
 
   <p>
-    <a href="https://github.com/ADEEBK195/LeadPulse-LinkedIn-Lead-Enricher/stargazers"><img src="https://img.shields.io/github/stars/ADEEBK195/LeadPulse-LinkedIn-Lead-Enricher?style=flat-square&color=2563eb" alt="Stars" /></a>
+    <a href="https://github.com/ADEEBK195/LeadPulse-Studio/stargazers"><img src="https://img.shields.io/github/stars/ADEEBK195/LeadPulse-Studio?style=flat-square&color=2563eb" alt="Stars" /></a>
     <img src="https://img.shields.io/badge/Powered%20By-Apollo.io%20API-2563eb?style=flat-square" alt="Apollo.io API" />
     <img src="https://img.shields.io/badge/LinkedIn%20Required%3F-No%20(Optional%20Ext.)-10b981?style=flat-square" alt="No LinkedIn Required" />
     <img src="https://img.shields.io/badge/Backend-Zero--Dependency%20Node.js-10b981?style=flat-square&logo=node.js&logoColor=white" alt="Zero-Dependency Node.js" />
@@ -200,7 +200,7 @@ Only needed if you already browse **LinkedIn / Sales Navigator** search results 
 ## 📁 Project Structure
 
 ```text
-LeadPulse-LinkedIn-Lead-Enricher/
+LeadPulse-Studio/
 ├── bulk-enricher-app/
 │   ├── package.json
 │   ├── server.js                          # Zero-dependency Node.js backend & Apollo proxy

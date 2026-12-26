@@ -1,0 +1,79 @@
+================================================================================
+⚡ LEADPULSE STUDIO — LINKEDIN & SALES NAVIGATOR LEAD ENRICHER
+================================================================================
+
+Hi! This package contains our automated lead generation tool.
+It extracts verified decision-maker emails, LinkedIn URLs, and company info
+from LinkedIn Sales Navigator and Apollo with 1-click export to CSV / Google Sheets.
+
+--------------------------------------------------------------------------------
+OPTION 1: CHROME EXTENSION (Recommended - Works right inside Sales Navigator)
+--------------------------------------------------------------------------------
+* Takes 30 seconds to set up.
+* NO software or coding installation needed! Works directly in Google Chrome.
+
+HOW TO INSTALL:
+1. Open Google Chrome.
+2. In the address bar, type:  chrome://extensions/  and hit Enter.
+3. Turn on the "Developer mode" switch in the TOP-RIGHT corner.
+4. Click the "Load unpacked" button in the TOP-LEFT corner.
+5. Select the "chrome-extension" folder inside this package.
+6. Done! You will see the "LeadPulse — LinkedIn Data Scraper & Enricher" extension.
+
+HOW TO USE:
+1. Click the extension icon in your Chrome toolbar.
+2. Paste your Apollo.io API Key and click "Save Settings".
+   (Get your key at: https://app.apollo.io/#/settings/integrations/api_keys)
+3. Open any LinkedIn Sales Navigator page (company page or people search).
+4. Look for the floating "⚡ LeadPulse Scraper" pill in the bottom-right corner.
+5. Click "⚡ Auto-Extract Decision Makers" (on company pages) or "🔍 Scan Page" (on search results).
+6. Click "📥 Download CSV" or "📋 Copy (Google Sheets)"!
+
+--------------------------------------------------------------------------------
+OPTION 2: BULK WEB APP (For pasting lists of companies or websites)
+--------------------------------------------------------------------------------
+Use this if you have a list of company names or website domains to enrich in bulk.
+
+REQUIREMENT:
+- Node.js installed (free from https://nodejs.org/ - download the LTS version).
+
+HOW TO USE:
+1. Double-click the file named:  start-app.bat
+2. Your browser will automatically open:  http://localhost:3000
+3. Enter your Apollo API Key at the top.
+4. Paste your company names, websites, or LinkedIn company links into the box.
+5. Set "Max Leads / Co." (up to 500 leads per company).
+6. Click "👀 Preview Candidates First (0 Credits)" or "🚀 Auto-Enrich Leads".
+7. Click "📥 Download CSV" or "📋 Copy (Google Sheets)".
+
+--------------------------------------------------------------------------------
+✨ SUPER INTELLIGENCE: EMAIL PATTERN DEDUCTION (MASSIVE CREDIT SAVINGS!)
+--------------------------------------------------------------------------------
+* When you click "👀 Preview Candidates First (0 Credits)", all employees appear.
+* Click "⚡ Unlock (1 credit)" for the 1st employee (e.g. Ron Calton at Pyramid Foods -> rcalton@pyramidfoods.net).
+* Our Super Intelligence analyzes the domain & name format, instantly deducing
+  the company's corporate formula: {f}{last}@pyramidfoods.net.
+* All other colleagues (e.g. David Sweaney) immediately display their Expected Email
+  (dsweaney@pyramidfoods.net) with a shiny "✨ Add (0 cr)" button!
+* Click "✨ Add (0 cr)" on any colleague or "✨ Add All Expected (0 Credits)" on the banner
+  to enrich all other leads at ZERO Apollo credits!
+* You also keep the "⚡ Unlock (1 cr)" button if you prefer Apollo verification.
+* If you unlock a 2nd employee with credits, the Super Intelligence gets another
+  verified data point, raising pattern confidence to 100%!
+
+--------------------------------------------------------------------------------
+🛡️ HOW APOLLO CREDITS WORK (NO Bulk Wastage)
+--------------------------------------------------------------------------------
+* Searching companies & titles: 100% FREE (0 Credits).
+* Finding candidate profiles: 100% FREE (0 Credits).
+* Unlocking a verified email: 1 Credit ONLY when an email is successfully found.
+* Adding expected emails via Super Intelligence: 100% FREE (0 Credits).
+* No email found: 0 Credits (Apollo does not charge if no email exists).
+* SMART DEPARTMENT SHIELD: The tool automatically skips incompatible buyers
+  (e.g. meat, dairy, liquor, bakery, produce) to protect your credits.
+
+--------------------------------------------------------------------------------
+📊 CSV EXPORT COLUMNS (Matches Google Sheets format):
+--------------------------------------------------------------------------------
+Company Name | Frist Name | Last name | Designation | Email | linkedin link | Company Website link
+================================================================================

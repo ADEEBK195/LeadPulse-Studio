@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LeadPulse Settings</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      width: 360px;
+      padding: 16px;
+      background: #f8fafc;
+      color: #1e293b;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 16px;
+    }
+    .header h1 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .badge {
+      background: #eff6ff;
+      color: #2563eb;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+    .form-group {
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 8px 12px;
+      font-size: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+    }
+    .help-text {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+    .help-text a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    button {
+      flex: 1;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      border: none;
+      transition: background 0.15s ease, opacity 0.15s;
+    }
+    .btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+    #statusMessage {
+      margin-top: 12px;
+      padding: 8px 10px;
+      font-size: 12px;
+      border-radius: 6px;
+      display: none;
+      line-height: 1.4;
+    }
+    .status-success {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+    .status-error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+    .instructions {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 11.5px;
+      color: #475569;
+      line-height: 1.5;
+    }
+    .instructions ol {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+    .instructions li {
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span style="font-size: 20px;">⚡</span>
+    <div>
+      <h1>LeadPulse — LinkedIn Data Scraper</h1>
+      <span class="badge">Intelligent In-Browser Lead Enrichment</span>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="apiKey">Apollo.io API Key</label>
+    <input type="password" id="apiKey" placeholder="Enter your Apollo API Key">
+    <div class="help-text">
+      Find or generate it in: <a href="https://app.apollo.io/#/settings/integrations/api_keys" target="_blank">Apollo Settings &gt; Integrations &gt; API Keys</a>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="filterTitles">Default Target Titles / Designations (Optional)</label>
+    <input type="text" id="filterTitles" placeholder="e.g. Store Director, VP, Buyer, Category Manager">
+    <div class="help-text">Comma-separated. Auto-expands abbreviations & auto-excludes incompatible departments (meat, protein, dairy, liquor, fresh) to protect your credits.</div>
+  </div>
+
+  <div class="btn-group">
+    <button id="saveBtn" class="btn-primary">Save Settings</button>
+    <button id="testBtn" class="btn-secondary">Test Key</button>
+  </div>
+
+  <div id="statusMessage"></div>
+
+  <div class="instructions">
+    <strong>How it works:</strong>
+    <ol>
+      <li>Open LinkedIn Sales Navigator or company employee pages.</li>
+      <li>Click the floating <strong>"⚡ LeadPulse Scraper"</strong> pill in the bottom-right corner.</li>
+      <li>Click <strong>"⚡ Auto-Extract Decision Makers"</strong> on company pages, or <strong>"🔍 Scan Page"</strong> on search results.</li>
+      <li>Smart title intelligence automatically tags Store Directors, Category Managers, Buyers & Executives.</li>
+      <li>Click <strong>"📥 Download CSV"</strong> or <strong>"📋 Copy for Google Sheets"</strong>!</li>
+    </ol>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

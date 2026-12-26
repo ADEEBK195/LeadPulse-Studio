@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeadPulse — Intelligent LinkedIn Data Scraper & Lead Enricher</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon">⚡</div>
+        <div>
+          <h1>LeadPulse Studio</h1>
+          <p>Universal LinkedIn & Sales Navigator lead scraper, smart title identification & verified email enrichment</p>
+        </div>
+      </div>
+      <div class="header-badge">
+        <span class="badge-status-dot"></span>
+        <span>Universal Multi-Industry Scraper</span>
+      </div>
+    </header>
+
+    <!-- Top Settings -->
+    <div class="card settings-card">
+      <div class="form-row">
+        <div class="form-group flex-2">
+          <label for="apiKey">Apollo.io API Key <span class="required">*</span></label>
+          <div class="input-with-button">
+            <input type="password" id="apiKey" placeholder="Enter your Apollo API Key">
+            <button id="btnSaveKey" class="btn btn-secondary">Save Key</button>
+          </div>
+          <span class="subtext">Get your API key in <a href="https://app.apollo.io/#/settings/integrations/api_keys" target="_blank">Apollo Settings &gt; Integrations &gt; API Keys</a></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <div class="workspace-grid">
+      <!-- Input Panel -->
+      <div class="card input-card">
+        <div class="form-group">
+          <label for="companyList">
+            <strong>Company Names, Domains, or Company Links</strong> <span class="required">*</span>
+          </label>
+          <textarea id="companyList" rows="6" placeholder="Whole Foods Market&#10;Trader Joe's&#10;Cactus Holdings&#10;traderjoes.com&#10;https://www.linkedin.com/sales/company/cactus-holdings"></textarea>
+          <div id="linkWarningBanner" style="display: none; margin-top: 6px; padding: 10px; background: #fffbeb; border: 1px solid #f59e0b; border-radius: 6px; font-size: 12px; color: #92400e; line-height: 1.45;"></div>
+          <span class="subtext">
+            Enter company names, website domains, or company profile links (one per line).<br>
+            💡 <strong>On a Sales Navigator Search results page?</strong> Use the <strong>LeadPulse Chrome Extension</strong> directly in your browser to 1-click scan leads!
+          </span>
+        </div>
+
+        <div class="form-group">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <label for="designations" style="margin: 0;"><strong>Target Buyer & Decision Maker Designations</strong></label>
+            <button id="btnResetTitles" class="btn btn-sm btn-secondary" style="font-size: 10px; padding: 2px 6px;">Reset Defaults</button>
+          </div>
+          <textarea id="designations" rows="5" style="font-size: 11.5px;"></textarea>
+          <span class="subtext">
+            Pre-loaded with buyers, category managers, store directors, grocery & wellness purchasers. Smart engine auto-accepts compatible roles (Grocery, Center Store, Wellness, Pharmacy) while strictly filtering out incompatible departments (meat, protein, dairy, liquor, fresh) to guarantee zero credit wastage.
+          </span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group" style="width: 150px;">
+            <label for="maxPerComp">Max Leads / Co.</label>
+            <input type="number" id="maxPerComp" value="5" min="1" max="500" placeholder="1-500">
+            <span class="subtext" style="display:block; font-size: 10px; color: #64748b;">Capacity up to 500</span>
+          </div>
+          <div class="form-group flex-align-end" style="flex: 1;">
+            <button id="btnAutoEnrich" class="btn btn-primary btn-block">
+              <span>🚀</span> Auto-Enrich Leads
+            </button>
+          </div>
+        </div>
+
+        <div style="margin-top: 8px;">
+          <button id="btnPreview" class="btn btn-secondary btn-block">
+            <span>👀</span> Preview Candidates First (0 Credits)
+          </button>
+        </div>
+
+        <!-- Logs Box -->
+        <div class="console-box" id="consoleBox">
+          <div class="console-header">Activity Log</div>
+          <div class="console-body" id="consoleLog">Ready. Enter company names or links and click "Auto-Enrich Leads".</div>
+        </div>
+      </div>
+
+      <!-- Results Panel -->
+      <div class="card results-card">
+        <!-- Preview Candidates Section -->
+        <div id="previewSection" style="display: none; margin-bottom: 20px;">
+          <div class="results-header">
+            <div>
+              <h2>Found Candidates (<span id="previewCount">0</span>) - <span style="color: #2563eb; font-weight: normal; font-size: 13px;">0 Credits Used</span></h2>
+              <p class="subtext">Review decision makers found. Unlock 1 email with credits to auto-deduce the company pattern and unlock all other colleagues for 0 credits!</p>
+            </div>
+            <div class="results-actions" style="display: flex; gap: 8px;">
+              <button id="btnAddAllExpected" class="btn btn-expected" style="display: none;">
+                <span>✨</span> Add All Expected (0 Credits)
+              </button>
+              <button id="btnUnlockAllPreview" class="btn btn-primary">
+                <span>⚡</span> Unlock All with Apollo (1 Credit/Lead)
+              </button>
+            </div>
+          </div>
+
+          <!-- 0-Credit Tips Banner -->
+          <div class="zero-credit-tips-banner">
+            <div>
+              <strong>💡 0-Credit Email Secret:</strong> Apollo's free preview hides last names. Unlock <strong>just 1 email</strong> with credit to deduce the corporate formula! For colleagues needing a last name, click <strong>🔍 LinkedIn (0 cr)</strong> to see their last name, type it in the name box, and add their email at <strong>0 credits</strong>!
+            </div>
+          </div>
+
+          <!-- Dynamic Company Email Pattern Deduction Banner -->
+          <div id="patternAlertBanner" class="pattern-alert-box" style="display: none;"></div>
+
+          <div class="table-container" style="max-height: 320px; margin-bottom: 16px;">
+            <table class="leads-table">
+              <thead>
+                <tr>
+                  <th style="min-width: 170px;">Action</th>
+                  <th style="min-width: 250px;">Name</th>
+                  <th>Designation</th>
+                  <th>Category</th>
+                  <th style="min-width: 230px;">Expected Email (0 Credits)</th>
+                  <th>Company</th>
+                </tr>
+              </thead>
+              <tbody id="previewTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Enriched Leads Section -->
+        <div class="results-header">
+          <div>
+            <h2>Verified Decision Maker Leads (<span id="resultsCount">0</span>)</h2>
+            <p class="subtext">Only contacts with verified business emails are captured.</p>
+          </div>
+          <div class="results-actions">
+            <button id="btnDownloadCsv" class="btn btn-success" disabled>
+              <span>📥</span> Download CSV
+            </button>
+            <button id="btnCopyTsv" class="btn btn-info" disabled>
+              <span>📋</span> Copy (Google Sheets)
+            </button>
+            <button id="btnClearAll" class="btn btn-secondary">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table class="leads-table">
+            <thead>
+              <tr>
+                <th>Company Name</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Designation</th>
+                <th>Email</th>
+                <th>LinkedIn Link</th>
+                <th>Company Website</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <tr class="empty-row">
+                <td colspan="7">No leads extracted yet. Enter company names, website domains, or LinkedIn links and click "Auto-Enrich Leads".</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="title-intelligence.js"></script>
+  <script src="email-pattern-intelligence.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

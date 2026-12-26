@@ -1,0 +1,12 @@
+{
+  "name": "bulk-apollo-lead-enricher",
+  "version": "1.0.0",
+  "description": "Bulk Apollo Lead Enricher & Sales Nav Automation",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["apollo", "linkedin", "scraper", "lead-generation"],
+  "author": "",
+  "license": "ISC"
+}
